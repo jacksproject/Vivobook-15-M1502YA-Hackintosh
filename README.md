@@ -41,14 +41,11 @@ OpenCore EFI for the **Asus Vivobook 15 M1502YA** (AMD Ryzen 7 7730U, Renoir/Bar
 | Ambient light sensor | ✅ Working | SMCLightSensor |
 | Sleep / wake | ⚠️ Not fully verified | |
 | Chrome | ⚠️ Glitches | Graphics artifacts reported in Chrome |
-| Lag after boot | ⚠️ Known issue | System lags and freezes for about 10–12 seconds after boot |
 
 ## Known issues
 
 1. **Freeze on Bluetooth disconnect.** The whole system freezes every time a Bluetooth device disconnects. The bug is reproducible. A panic log or a test with the Bluetooth kexts removed is needed to find the cause.
 2. **No AWDL, so no AirDrop.** `ifconfig | grep awdl` returns nothing. Work on adding AWDL support to the MT7902 kext is in progress.
-3. **Lag and freezes about 10–12 seconds after boot.** This happens even with the Wi-Fi kext removed.
-4. **NootedRedOpt is disabled.** Adding the `nredopt=balanced` boot-arg with NootedRedOpt 1.0.3 prevents macOS from booting. Leave it disabled until this is resolved.
 
 ## Boot arguments
 
@@ -93,7 +90,7 @@ EFI/
 | Lilu | 1.7.3 | Kext patching framework (required by NootedRed, AppleALC, etc.) |
 | VirtualSMC | 1.3.9 | SMC emulation |
 | NootedRed | 0.9.0 | AMD Renoir iGPU graphics |
-| NootedRedOpt | 1.0.3 | Optional GPU tuning. **Disabled** (see known issues) |
+| NootedRedOpt | 1.0.3 | Optional GPU tuning. **Disabled** |
 | AppleALC | 1.9.9 | Audio layout injection |
 | SimpleHDA | 1.0.3 | HDA audio fallback |
 | AsusSMC | 1.4.1 | Asus EC: fan, keyboard backlight, hotkeys |
