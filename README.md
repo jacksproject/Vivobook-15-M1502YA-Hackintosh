@@ -27,11 +27,11 @@ OpenCore EFI for the **Asus Vivobook 15 M1502YA** (AMD Ryzen 7 7730U, Renoir/Bar
 | Boot (OpenCore) | ✅ Working | OpenCore picker, GoldenGate theme |
 | CPU / power management | ✅ Working | Spoofed as a MacBookPro16,2 with AMD CPU quirks |
 | Graphics (2D / acceleration) | ✅ Working | NootedRed 0.9.0 + Lilu |
-| Metal 3 | ❌ Not working | Not functioning yet. Cause not yet investigated |
+| Metal 3 | ✅ Working | Metal 3 apps run on the iGPU |
 | Wi-Fi | ⚠️ Partial | MT7902WiFi kext loads, but AWDL is missing |
 | Bluetooth | ⚠️ Partial | Controller is detected and can scan; the system freezes when a Bluetooth device disconnects |
 | AirDrop / Handoff / Continuity | ❌ Not working | Needs AWDL (`awdl0` interface), which the current Wi-Fi kext does not create |
-| Brightness | ❌ Not working | Brightness control does not work with the MacBookPro16,2 SMBIOS; software dimming is a workaround |
+| Brightness | ✅ Working | Brightness keys and control work |
 | Keyboard | ✅ Working | VoodooPS2 |
 | Trackpad | ✅ Working | VoodooI2C (multitouch) |
 | Audio | ✅ Working | AppleALC layout + SimpleHDA |
@@ -47,10 +47,8 @@ OpenCore EFI for the **Asus Vivobook 15 M1502YA** (AMD Ryzen 7 7730U, Renoir/Bar
 
 1. **Freeze on Bluetooth disconnect.** The whole system freezes every time a Bluetooth device disconnects. The bug is reproducible. A panic log or a test with the Bluetooth kexts removed is needed to find the cause.
 2. **No AWDL, so no AirDrop.** `ifconfig | grep awdl` returns nothing. Work on adding AWDL support to the MT7902 kext is in progress.
-3. **Metal 3 not active.** Apps that need Metal 3 may fail or fall back to older paths.
-4. **Brightness keys.** The MacBookPro16,2 SMBIOS keeps the brightness control dead. Software dimming is the current workaround.
-5. **Lag and freezes about 10–12 seconds after boot.** This happens even with the Wi-Fi kext removed.
-6. **NootedRedOpt is disabled.** Adding the `nredopt=balanced` boot-arg with NootedRedOpt 1.0.3 prevents macOS from booting. Leave it disabled until this is resolved.
+3. **Lag and freezes about 10–12 seconds after boot.** This happens even with the Wi-Fi kext removed.
+4. **NootedRedOpt is disabled.** Adding the `nredopt=balanced` boot-arg with NootedRedOpt 1.0.3 prevents macOS from booting. Leave it disabled until this is resolved.
 
 ## Boot arguments
 
