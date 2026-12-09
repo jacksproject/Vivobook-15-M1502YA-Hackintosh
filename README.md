@@ -4,8 +4,6 @@ OpenCore EFI for the **Asus Vivobook 15 M1502YA** (AMD Ryzen 7 7730U, Renoir/Bar
 
 ![About This Mac](docs/images/about-this-mac.png)
 
-> The screenshot is from the "About This Mac" window. The serial number has been redacted.
-
 ## Hardware
 
 | Component | Model |
@@ -28,7 +26,7 @@ OpenCore EFI for the **Asus Vivobook 15 M1502YA** (AMD Ryzen 7 7730U, Renoir/Bar
 | CPU / power management | ✅ Working | Spoofed as a MacBookPro16,2 with AMD CPU quirks |
 | Graphics (2D / acceleration) | ✅ Working | NootedRed 0.9.0 + Lilu |
 | Metal 3 | ✅ Working | Metal 3 apps run on the iGPU |
-| Wi-Fi | ⚠️ Partial | MT7902WiFi kext loads, but AWDL is missing |
+| Wi-Fi | ✅ Workingl | MT7902WiFi kext loads, but AWDL is missing |
 | Bluetooth | ⚠️ Partial | Controller is detected and can scan; the system freezes when a Bluetooth device disconnects |
 | AirDrop / Handoff / Continuity | ❌ Not working | Needs AWDL (`awdl0` interface), which the current Wi-Fi kext does not create |
 | Brightness | ✅ Working | Brightness keys and control work |
@@ -52,7 +50,7 @@ OpenCore EFI for the **Asus Vivobook 15 M1502YA** (AMD Ryzen 7 7730U, Renoir/Bar
 Set under `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82 > boot-args`:
 
 ```
-keepsyms=1 -lilubetaall revblock=media -mt7902noverify mt7902-cc=SA -btlfxboardid -btlfxallowanyaddr mt7902-rts=2347 -mt7902notxbatch
+keepsyms=1 -lilubetaall revblock=media -mt7902noverify mt7902-cc=SA
 ```
 
 The `mt7902-*` and `-mt7902*` arguments control the MT7902 Wi-Fi kext, and `-btlfx*` controls Bluetooth firmware loading. The remaining arguments (`keepsyms=1`, `-lilubetaall`, `revblock=media`) are general debugging and compatibility options.
@@ -90,7 +88,6 @@ EFI/
 | Lilu | 1.7.3 | Kext patching framework (required by NootedRed, AppleALC, etc.) |
 | VirtualSMC | 1.3.9 | SMC emulation |
 | NootedRed | 0.9.0 | AMD Renoir iGPU graphics |
-| NootedRedOpt | 1.0.3 | Optional GPU tuning. **Disabled** |
 | AppleALC | 1.9.9 | Audio layout injection |
 | SimpleHDA | 1.0.3 | HDA audio fallback |
 | AsusSMC | 1.4.1 | Asus EC: fan, keyboard backlight, hotkeys |
